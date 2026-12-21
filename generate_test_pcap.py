@@ -262,6 +262,5 @@ def main():
     print(f"  - {len(dns_queries)} DNS queries")
     print(f"  - 5 packets from blocked IP {blocked_source_ip}")
 
-
 if __name__ == '__main__':
     main()
