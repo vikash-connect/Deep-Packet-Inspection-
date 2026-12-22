@@ -1,25 +1,21 @@
 cmake_minimum_required(VERSION 3.16)
-project(PacketAnalyzer VERSION 1.0)
+project(PacketAnalyzer VERSION 1.0 LANGUAGES CXX)
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
-set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
-# Source files
-set(SOURCES
-    src/main.cpp
+find_package(Threads REQUIRED)
+
+set(COMMON
     src/pcap_reader.cpp
     src/packet_parser.cpp
+    src/sni_extractor.cpp
+    src/types.cpp
 )
 
-# Header files location
-include_directories(${CMAKE_SOURCE_DIR}/include)
+add_executable(dpi_simple src/main_working.cpp ${COMMON})
+target_include_directories(dpi_simple PRIVATE include)
 
-# Create the executable
-add_executable(packet_analyzer ${SOURCES})
-
-# For macOS, we might need to link against system libraries later
-if(APPLE)
-    # Add any macOS-specific settings here
-endif()
-
+add_executable(dpi_mt src/dpi_mt.cpp ${COMMON})
+target_include_directories(dpi_mt PRIVATE include)
+target_link_libraries(dpi_mt PRIVATE Threads::Threads)
